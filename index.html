@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribal Education Program</title>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f2;color:#222}
+.language-box{position:fixed;top:10px;right:10px;z-index:2000}
+.language-box select{padding:10px;border-radius:8px;font-size:16px;background:#fff;border:1px solid #ccc}
+#loginPage{background-color:#176b3a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('login.jpg') center/cover}
+.login-box{background:#fff;padding:30px;width:100%;max-width:400px;border-radius:15px;text-align:center}
+.login-box h1{color:#176b3a}
+.login-box input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc}
+.hint{font-size:13px;color:#555}
+button{padding:12px 20px;border:none;background:#176b3a;color:#fff;border-radius:8px;cursor:pointer;font-size:16px}
+button:hover{background:#0d4f28}
+#loginMessage{color:red;min-height:20px}
+#mainWebsite{display:none}
+header{background-color:#176b3a;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('header.jpg') center/cover #176b3a;color:#fff;text-align:center;padding:120px 30px;min-height:380px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+header h1{font-size:52px;max-width:800px;line-height:1.25}
+header p{font-size:24px;max-width:700px}
+.sidebar{background:#176b3a;width:190px;position:fixed;left:0;top:0;height:100vh;overflow-y:auto;padding-top:20px;z-index:500}
+.sidebar a{display:block;color:#fff;padding:15px;text-decoration:none;font-size:17px}
+.sidebar a:hover{background:#0d4f28}
+.nav-title{color:#fff;text-align:center;padding:10px;font-size:20px;font-weight:bold}
+.content{margin-left:190px;width:calc(100% - 190px);max-width:none;min-width:0}
+section{padding:35px 20px}
+section h2{color:#176b3a;text-align:center;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,.10);min-width:0}
+.card h3{color:#176b3a;margin-top:0}
+.hero-image{display:block;width:100%;max-width:850px;height:240px;object-fit:cover;border-radius:12px;margin:20px auto}
+form{background:#fff;padding:20px;border-radius:12px;max-width:600px;margin:auto;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+form input,form textarea{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-family:inherit}
+#registrationMessage{text-align:center;font-weight:bold;color:green;margin-top:15px}
+footer{background:#176b3a;color:#fff;text-align:center;padding:20px}
+@media(max-width:700px){
+.sidebar{width:135px}.sidebar a{font-size:14px;padding:12px}
+.content{margin-left:135px;width:calc(100% - 135px)}.cards{grid-template-columns:1fr;max-width:560px}
+header h1{font-size:30px}header p{font-size:18px}header{padding:70px 15px;min-height:260px}section{padding:20px 12px}.hero-image{height:200px}.section-img{height:180px}
+.language-box{top:5px;right:5px}}
+.intro{width:100%;max-width:780px;margin:0 auto 22px;text-align:center;font-size:16px;line-height:1.8;color:#333;overflow-wrap:anywhere}
+.section-img{display:block;width:100%;max-width:100%;height:190px;object-fit:cover;border-radius:10px;margin:8px auto}
+</style>
+</head>
+<body>
+
+<div class="language-box">
+<select id="languageSelect" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="te">తెలుగు</option>
+</select>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="login-box">
+<h1 data-en="Tribal Education Program" data-te="గిరిజన విద్యా కార్యక్రమం">Tribal Education Program</h1>
+<h3 data-en="Student Login" data-te="విద్యార్థి లాగిన్">Student Login</h3>
+<input type="text" id="username" placeholder="Enter Username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
+data-en-placeholder="Enter Username" data-te-placeholder="యూజర్ పేరు నమోదు చేయండి">
+<input type="password" id="password" placeholder="Enter Password" autocomplete="current-password"
+data-en-placeholder="Enter Password" data-te-placeholder="పాస్‌వర్డ్ నమోదు చేయండి">
+<button type="button" onclick="login()" data-en="Login" data-te="లాగిన్">Login</button>
+<p id="loginMessage"></p>
+<p class="hint">Username: student &nbsp; Password: 1234</p>
+</div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainWebsite">
+<nav class="sidebar">
+<div class="nav-title" data-en="Menu" data-te="మెనూ">Menu</div>
+<a href="#home" data-en="Home" data-te="హోమ్">Home</a>
+<a href="#about" data-en="About Us" data-te="మా గురించి">About Us</a>
+<a href="#problems" data-en="Problems" data-te="సమస్యలు">Problems</a>
+<a href="#solutions" data-en="Solutions" data-te="పరిష్కారాలు">Solutions</a>
+<a href="#programs" data-en="Programs" data-te="కార్యక్రమాలు">Programs</a>
+<a href="#facilities" data-en="Facilities" data-te="సౌకర్యాలు">Facilities</a>
+<a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a>
+<a href="#join" data-en="Join Us" data-te="చేరండి">Join Us</a>
+<a href="#" onclick="logout();return false;" data-en="Logout" data-te="లాగౌట్">Logout</a>
+</nav>
+
+<div class="content">
+<header>
+<h1 data-en="Welcome to Tribal Education Program" data-te="గిరిజన విద్యా కార్యక్రమానికి స్వాగతం">Welcome to Tribal Education Program</h1>
+<p data-en="Education is the key to a better future" data-te="విద్య మెరుగైన భవిష్యత్తుకు మార్గం">Education is the key to a better future</p>
+</header>
+
+<section id="home">
+<h2 data-en="Home" data-te="హోమ్">Home</h2>
+<p class="intro" data-en="Welcome! This website shares information about education for tribal children: the challenges they face, the support available, and how you can join us. Explore every section from the menu on the left. The Tribal Education Program aims to provide quality education, equal opportunities and educational support to tribal children."
+data-te="స్వాగతం! గిరిజన పిల్లల విద్య గురించి సమాచారం ఇక్కడ ఉంది: వారు ఎదుర్కొనే సవాళ్లు, అందుబాటులో ఉన్న సహాయం, మరియు మీరు ఎలా చేరవచ్చు. ఎడమవైపు మెనూ నుండి అన్ని విభాగాలను చూడండి. గిరిజన విద్యా కార్యక్రమం గిరిజన పిల్లలకు నాణ్యమైన విద్య, సమాన అవకాశాలు మరియు విద్యా సహాయాన్ని అందించడం లక్ష్యంగా పెట్టుకుంది.">Welcome! This website shares information about education for tribal children: the challenges they face, the support available, and how you can join us. Explore every section from the menu on the left. The Tribal Education Program aims to provide quality education, equal opportunities and educational support to tribal children.</p>
+<img class="hero-image" alt="" onerror="this.style.display='none'" src="images/home.jpg">
+</section>
+
+<section id="about">
+<h2 data-en="About Us" data-te="మా గురించి">About Us</h2>
+<p class="intro" data-en="We believe every child deserves a chance to learn. Our program works with families, teachers and communities to bring schools, books and technology closer to tribal villages. We support tribal students through education, awareness, scholarships, digital learning and educational facilities."
+data-te="ప్రతి పిల్లవాడికి నేర్చుకునే అవకాశం ఉండాలని మేము నమ్ముతాము. గిరిజన గ్రామాలకు పాఠశాలలు, పుస్తకాలు మరియు సాంకేతికతను చేరువ చేయడానికి మా కార్యక్రమం కుటుంబాలు, ఉపాధ్యాయులు మరియు సమాజంతో కలిసి పనిచేస్తుంది. విద్య, అవగాహన, స్కాలర్‌షిప్‌లు, డిజిటల్ విద్య మరియు సౌకర్యాల ద్వారా గిరిజన విద్యార్థులకు సహాయం చేస్తాము.">We believe every child deserves a chance to learn. Our program works with families, teachers and communities to bring schools, books and technology closer to tribal villages. We support tribal students through education, awareness, scholarships, digital learning and educational facilities.</p>
+</section>
+
+<section id="problems">
+<h2 data-en="Problems Faced by Tribal Students" data-te="గిరిజన విద్యార్థులు ఎదుర్కొనే సమస్యలు">Problems Faced by Tribal Students</h2>
+<p class="intro" data-en="Many tribal students face difficulties that make it hard to attend school regularly or continue their studies. Understanding these problems is the first step towards solving them." data-te="చాలామంది గిరిజన విద్యార్థులు క్రమం తప్పకుండా పాఠశాలకు వెళ్లడానికి లేదా చదువు కొనసాగించడానికి ఇబ్బందులు ఎదుర్కొంటున్నారు. ఈ సమస్యలను అర్థం చేసుకోవడం పరిష్కారానికి మొదటి అడుగు.">Many tribal students face difficulties that make it hard to attend school regularly or continue their studies. Understanding these problems is the first step towards solving them.</p>
+<div class="cards">
+<div class="card"><h3 data-en="Transportation Problem" data-te="రవాణా సమస్య">Transportation Problem</h3>
+<img class="section-img" alt="Transportation Problem" loading="lazy" onerror="this.style.display='none'" src="transport-problem.jpg">
+<p data-en="Many students travel long distances to reach school." data-te="చాలామంది విద్యార్థులు పాఠశాలకు ఎక్కువ దూరం ప్రయాణిస్తారు.">Many students travel long distances to reach school.</p></div>
+<div class="card"><h3 data-en="Digital Education Problem" data-te="డిజిటల్ విద్య సమస్య">Digital Education Problem</h3>
+<img class="section-img" alt="Digital Education Problem" loading="lazy" onerror="this.style.display='none'" src="digital-problem.jpg">
+<p data-en="Some students lack computers and internet." data-te="కొంతమంది విద్యార్థులకు కంప్యూటర్లు, ఇంటర్నెట్ అందుబాటులో ఉండవు.">Some students lack computers and internet.</p></div>
+<div class="card"><h3 data-en="Financial Problems" data-te="ఆర్థిక సమస్యలు">Financial Problems</h3>
+<img class="section-img" alt="Financial Problems" loading="lazy" onerror="this.style.display='none'" src="financial.jpg">
+<p data-en="Money problems can affect attendance and learning materials." data-te="ఆర్థిక ఇబ్బందులు హాజరు మరియు విద్యా సామగ్రిని ప్రభావితం చేస్తాయి.">Money problems can affect attendance and learning materials.</p></div>
+<div class="card"><h3 data-en="Language Problem" data-te="భాషా సమస్య">Language Problem</h3>
+<img class="section-img" alt="Language Problem" loading="lazy" onerror="this.style.display='none'" src="language.jpg">
+<p data-en="Learning in a non-mother tongue can be difficult." data-te="మాతృభాషకు భిన్నమైన భాషలో నేర్చుకోవడం కష్టంగా ఉంటుంది.">Learning in a non-mother tongue can be difficult.</p></div>
+</div>
+</section>
+
+<section id="solutions">
+<h2 data-en="Solutions" data-te="పరిష్కారాలు">Solutions</h2>
+<p class="intro" data-en="With the right support, these challenges can be overcome. Here are the main solutions that help students stay in school and learn with confidence." data-te="సరైన సహాయంతో ఈ సవాళ్లను అధిగమించవచ్చు. విద్యార్థులు పాఠశాలలో కొనసాగడానికి మరియు ఆత్మవిశ్వాసంతో నేర్చుకోవడానికి సహాయపడే ప్రధాన పరిష్కారాలు ఇవి.">With the right support, these challenges can be overcome. Here are the main solutions that help students stay in school and learn with confidence.</p>
+<div class="cards">
+<div class="card"><h3 data-en="Transportation Support" data-te="రవాణా సహాయం">Transportation Support</h3>
+<img class="section-img" alt="Transportation Support" loading="lazy" onerror="this.style.display='none'" src="transport-support.jpg">
+<p data-en="Transport facilities help students reach school safely." data-te="రవాణా సౌకర్యాలు విద్యార్థులు సురక్షితంగా పాఠశాలకు చేరడానికి సహాయపడతాయి.">Transport facilities help students reach school safely.</p></div>
+<div class="card"><h3 data-en="Digital Learning" data-te="డిజిటల్ విద్య">Digital Learning</h3>
+<img class="section-img" alt="Digital Learning" loading="lazy" onerror="this.style.display='none'" src="digital-learning.jpg">
+<p data-en="Providing computers, internet and digital materials." data-te="కంప్యూటర్లు, ఇంటర్నెట్ మరియు డిజిటల్ సామగ్రిని అందించడం.">Providing computers, internet and digital materials.</p></div>
+<div class="card"><h3 data-en="Scholarship Support" data-te="స్కాలర్‌షిప్ సహాయం">Scholarship Support</h3>
+<img class="section-img" alt="Scholarship Support" loading="lazy" onerror="this.style.display='none'" src="scholarship-support.jpg">
+<p data-en="Scholarships help with educational expenses." data-te="స్కాలర్‌షిప్‌లు విద్యా ఖర్చులకు సహాయపడతాయి.">Scholarships help with educational expenses.</p></div>
+<div class="card"><h3 data-en="Mother Tongue Support" data-te="మాతృభాషలో విద్యా సహాయం">Mother Tongue Support</h3>
+<img class="section-img" alt="Mother Tongue Support" loading="lazy" onerror="this.style.display='none'" src="mother-tongue.jpg">
+<p data-en="Materials in familiar languages improve understanding." data-te="తెలిసిన భాషల్లో సామగ్రి అవగాహనను పెంచుతుంది.">Materials in familiar languages improve understanding.</p></div>
+</div>
+</section>
+
+<section id="programs">
+<h2 data-en="Education Programs" data-te="విద్యా కార్యక్రమాలు">Education Programs</h2>
+<p class="intro" data-en="Our programs cover learning at every stage, from basic reading and writing to digital skills and higher education support." data-te="మా కార్యక్రమాలు ప్రాథమిక చదవడం, రాయడం నుండి డిజిటల్ నైపుణ్యాలు మరియు ఉన్నత విద్యా సహాయం వరకు ప్రతి దశలో నేర్చుకోవడాన్ని కవర్ చేస్తాయి.">Our programs cover learning at every stage, from basic reading and writing to digital skills and higher education support.</p>
+<div class="cards">
+<div class="card"><h3 data-en="Primary Education" data-te="ప్రాథమిక విద్య">Primary Education</h3>
+<img class="section-img" alt="Primary Education" loading="lazy" onerror="this.style.display='none'" src="primary-education.jpg">
+<p data-en="Builds reading, writing and maths skills." data-te="చదవడం, రాయడం, గణిత నైపుణ్యాలను పెంపొందిస్తుంది.">Builds reading, writing and maths skills.</p></div>
+<div class="card"><h3 data-en="Digital Education" data-te="డిజిటల్ విద్య">Digital Education</h3>
+<img class="section-img" alt="Digital Education" loading="lazy" onerror="this.style.display='none'" src="digital-education.jpg">
+<p data-en="Learning through computers and technology." data-te="కంప్యూటర్లు, సాంకేతికత ద్వారా నేర్చుకోవడం.">Learning through computers and technology.</p></div>
+<div class="card"><h3 data-en="Scholarship Program" data-te="స్కాలర్‌షిప్ కార్యక్రమం">Scholarship Program</h3>
+<img class="section-img" alt="Scholarship Program" loading="lazy" onerror="this.style.display='none'" src="scholarship-program.jpg">
+<p data-en="Encourages students to continue higher education." data-te="ఉన్నత విద్యను కొనసాగించడానికి ప్రోత్సహిస్తుంది.">Encourages students to continue higher education.</p></div>
+</div>
+</section>
+
+<section id="facilities">
+<h2 data-en="Facilities for Tribal Students" data-te="గిరిజన విద్యార్థులకు సౌకర్యాలు">Facilities for Tribal Students</h2>
+<p class="intro" data-en="Students receive many basic facilities so that they can focus on studying without worrying about daily needs." data-te="రోజువారీ అవసరాల గురించి చింతించకుండా విద్యార్థులు చదువుపై దృష్టి పెట్టడానికి అనేక ప్రాథమిక సౌకర్యాలు అందిస్తాము.">Students receive many basic facilities so that they can focus on studying without worrying about daily needs.</p>
+<div class="cards">
+<div class="card"><h3 data-en="Free Notebooks & Textbooks" data-te="ఉచిత నోట్‌బుక్స్ మరియు పాఠ్యపుస్తకాలు">Free Notebooks & Textbooks</h3>
+<img class="section-img" alt="Free Notebooks & Textbooks" loading="lazy" onerror="this.style.display='none'" src="notebooks.jpg"></div>
+<div class="card"><h3 data-en="Free Uniforms" data-te="ఉచిత యూనిఫారాలు">Free Uniforms</h3>
+<img class="section-img" alt="Free Uniforms" loading="lazy" onerror="this.style.display='none'" src="uniforms.jpg"></div>
+<div class="card"><h3 data-en="Transportation Facility" data-te="రవాణా సౌకర్యం">Transportation Facility</h3>
+<img class="section-img" alt="Transportation Facility" loading="lazy" onerror="this.style.display='none'" src="transport-facility.jpg"></div>
+<div class="card"><h3 data-en="Midday Meals" data-te="మధ్యాహ్న భోజనం">Midday Meals</h3>
+<img class="section-img" alt="Midday Meals" loading="lazy" onerror="this.style.display='none'" src="meals.jpg"></div>
+<div class="card"><h3 data-en="Washrooms" data-te="మరుగుదొడ్లు">Washrooms</h3>
+<img class="section-img" alt="Washrooms" loading="lazy" onerror="this.style.display='none'" src="washrooms.jpg"></div>
+<div class="card"><h3 data-en="Drinking Water" data-te="తాగునీరు">Drinking Water</h3>
+<img class="section-img" alt="Drinking Water" loading="lazy" onerror="this.style.display='none'" src="water.jpg"></div>
+<div class="card"><h3 data-en="Digital Classrooms" data-te="డిజిటల్ తరగతులు">Digital Classrooms</h3>
+<img class="section-img" alt="Digital Classrooms" loading="lazy" onerror="this.style.display='none'" src="digital-classrooms.jpg"></div>
+<div class="card"><h3 data-en="Library" data-te="గ్రంథాలయం">Library</h3>
+<img class="section-img" alt="Library" loading="lazy" onerror="this.style.display='none'" src="library.jpg"></div>
+</div>
+</section>
+
+
+
+<section id="contact">
+<h2 data-en="Contact Us" data-te="మమ్మల్ని సంప్రదించండి">Contact Us</h2>
+<p class="intro" data-en="Have a question or want to help? Reach out to us and we will be happy to share information and guide you." data-te="ప్రశ్న ఉందా లేదా సహాయం చేయాలనుకుంటున్నారా? మమ్మల్ని సంప్రదించండి, సమాచారం మరియు మార్గదర్శకం అందించడానికి సంతోషిస్తాము.">Have a question or want to help? Reach out to us and we will be happy to share information and guide you.</p>
+<div class="card">
+<p data-en="Contact us for educational information and support." data-te="విద్యా సమాచారం మరియు సహాయం కోసం సంప్రదించండి.">Contact us for educational information and support.</p>
+<p>Email: tribaleducation@example.com</p>
+</div>
+</section>
+
+<section id="join">
+<h2 data-en="Student Registration" data-te="విద్యార్థి నమోదు">Student Registration</h2>
+<p class="intro" data-en="Fill in the form below to register a student. Please enter correct details so that we can reach the family when needed." data-te="విద్యార్థిని నమోదు చేయడానికి కింది ఫారమ్‌ను పూరించండి. అవసరమైనప్పుడు కుటుంబాన్ని సంప్రదించడానికి సరైన వివరాలు నమోదు చేయండి.">Fill in the form below to register a student. Please enter correct details so that we can reach the family when needed.</p>
+<form id="studentForm">
+<input type="text" id="studentName" placeholder="Student Name" data-en-placeholder="Student Name" data-te-placeholder="విద్యార్థి పేరు" required>
+<input type="number" id="studentAge" placeholder="Student Age" data-en-placeholder="Student Age" data-te-placeholder="విద్యార్థి వయస్సు" required>
+<input type="text" id="studentClass" placeholder="Class" data-en-placeholder="Class" data-te-placeholder="తరగతి" required>
+<input type="text" id="studentVillage" placeholder="Village" data-en-placeholder="Village" data-te-placeholder="గ్రామం" required>
+<input type="tel" id="studentPhone" placeholder="Phone Number" data-en-placeholder="Phone Number" data-te-placeholder="ఫోన్ నంబర్" required>
+<textarea id="studentAddress" rows="3" placeholder="Address" data-en-placeholder="Address" data-te-placeholder="చిరునామా" required></textarea>
+<button type="submit" data-en="Register Student" data-te="విద్యార్థిని నమోదు చేయండి">Register Student</button>
+<p id="registrationMessage"></p>
+</form>
+</section>
+
+<footer>© Tribal Education Program</footer>
+</div>
+</div>
+
+<script>
+var currentLang = "en";
+
+var messages = {
+  en: {
+    empty: "Please enter username and password",
+    wrong: "Wrong username or password",
+    registered: "Student registered successfully!"
+  },
+  te: {
+    empty: "దయచేసి యూజర్ పేరు మరియు పాస్‌వర్డ్ నమోదు చేయండి",
+    wrong: "యూజర్ పేరు లేదా పాస్‌వర్డ్ తప్పు",
+    registered: "విద్యార్థి విజయవంతంగా నమోదు చేయబడ్డారు!"
+  }
+};
+
+// Change these to set your own login
+var VALID_USER = "student";
+var VALID_PASS = "1234";
+
+function changeLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById("languageSelect").value = lang;
+
+  document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+    el.textContent = el.getAttribute("data-" + lang);
+  });
+  document.querySelectorAll("[data-" + lang + "-placeholder]").forEach(function (el) {
+    el.placeholder = el.getAttribute("data-" + lang + "-placeholder");
+  });
+}
+
+function login() {
+  var user = document.getElementById("username").value.trim();
+  var pass = document.getElementById("password").value;
+  var msg = document.getElementById("loginMessage");
+
+  if (user === "" || pass === "") {
+    msg.textContent = messages[currentLang].empty;
+    return;
+  }
+  if (user.toLowerCase() === VALID_USER && pass.trim() === VALID_PASS) {
+    msg.textContent = "";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainWebsite").style.display = "block";
+    window.scrollTo(0, 0);
+  } else {
+    msg.textContent = messages[currentLang].wrong;
+  }
+}
+
+function logout() {
+  document.getElementById("mainWebsite").style.display = "none";
+  document.getElementById("loginPage").style.display = "flex";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+  document.getElementById("loginMessage").textContent = "";
+}
+
+// Press Enter to login
+document.getElementById("password").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") login();
+});
+
+document.getElementById("studentForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("registrationMessage").textContent = messages[currentLang].registered;
+  this.reset();
+});
+</script>
+</body>
+</html>
